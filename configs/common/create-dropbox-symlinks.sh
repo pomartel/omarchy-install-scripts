@@ -1,5 +1,3 @@
-#!/bin/bash
-
 for folder in Documents Pictures Videos Cours; do
   target="$HOME/$folder"
   source="$HOME/Dropbox/$folder"

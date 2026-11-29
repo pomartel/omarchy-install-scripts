@@ -1,8 +1,6 @@
-#!/bin/bash
-
 sudoers_file="/etc/sudoers.d/custom-sudoers-rules"
 
-sudoers_rules='Defaults:po timestamp_type=tty'
+sudoers_rules="Defaults:$USER timestamp_type=tty"
 
 # A root-owned 0600 temporary file on the same filesystem permits atomic replacement.
 # The dot in its name keeps sudo from loading it before validation.

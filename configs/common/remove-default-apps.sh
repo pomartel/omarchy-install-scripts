@@ -1,5 +1,3 @@
-#!/bin/bash
-
 # Remove only installed web apps. `omarchy-webapp-remove` accepts one app name
 # per invocation, so passing the list as separate arguments would form one name.
 for webapp in \

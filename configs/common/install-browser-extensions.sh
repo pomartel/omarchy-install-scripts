@@ -1,5 +1,3 @@
-#!/bin/bash
-
 for extension in browser-tab-focus icloud-reminders-keyboard-shortcuts; do
   path="$HOME/.local/share/$extension"
   if [[ ! -e "$path" && ! -L "$path" ]]; then

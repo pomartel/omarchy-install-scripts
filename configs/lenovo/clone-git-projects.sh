@@ -1,17 +1,15 @@
-#!/bin/bash
-
 clone_if_missing() {
   local repo="$1"
   local dir="${2:-}"
 
-  if [ -z "$dir" ]; then
+  if [[ -z $dir ]]; then
     dir="${repo##*/}"
     dir="${dir%.git}"
   fi
 
   local path="$HOME/Projects/$dir"
 
-  if [ ! -d "$path" ]; then
+  if [[ ! -d $path ]]; then
     mkdir -p "$(dirname "$path")"
     git clone "$repo" "$path"
   fi
