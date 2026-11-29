@@ -35,13 +35,12 @@ failure, preserve remaining links, and report the successful count and elapsed t
 even on failure or an empty queue. Bootstrap must leave queues unchanged.
 The pending-migration runner must commit and push only links successfully removed
 during that run, including when a later migration fails, plus the one-time scripts
-it retired.
+it retired. Preserve unrelated staged changes and report Git failures with a
+nonzero exit status. Empty queues perform no Git operations.
 
 Mark a script that only moves existing laptops to a new state (a removal or a
 handover) with a `# install: once` line and queue it for every laptop that needs it.
-Bootstrap skips it; the run that consumes its last queued link deletes the script. Preserve unrelated staged
-changes and report Git failures with a nonzero exit status. Empty queues perform
-no Git operations.
+Bootstrap skips it; the run that consumes its last queued link deletes the script.
 
 ## Bash conventions
 
