@@ -12,7 +12,7 @@ the existing layout. See [README.md](README.md) for usage and migration behavior
 - `queue-migration.sh PATH TARGET`: schedules scripts using relative symlinks.
 - `update.sh`: pulls with `--ff-only`, then applies pending migrations.
 - `scripts/check.sh`: runs static validation without executing installers.
-- `scripts/paths.sh`: script path and scope rules shared by queueing and applying.
+- `scripts/paths.sh`: script path, scope, and link rules shared by queueing, applying, and checks.
 
 Keep user-facing commands at the root and shared execution logic in `scripts/runner.sh`.
 Run from the repository root and validate Bash's `HOSTNAME` as `lenovo` or

@@ -102,5 +102,6 @@ the text to the clipboard and shows a notification for manual paste.
 
 Run `./scripts/check.sh` to check Bash syntax, ShellCheck, shfmt formatting, and
 staged/unstaged Git diffs. ShellCheck and shfmt must be installed. The command
-checks the root scripts, shared scripts, and package/configuration fragments
-without executing installers or following migration links. It does not modify files.
+checks the root scripts, shared scripts, and package/configuration fragments,
+validates both laptops' migration links, and parses the Maison CUPS filter,
+without executing installers or migrations. It does not modify files.

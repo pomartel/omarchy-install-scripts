@@ -1,5 +1,6 @@
 #!/bin/bash
 
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")" || exit
 source ./scripts/runner.sh || exit
 install_validate_hostname
 

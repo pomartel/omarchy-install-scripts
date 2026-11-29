@@ -24,28 +24,6 @@ install_validate_hostname() {
   fi
 }
 
-install_validate_link() {
-  local link=$1 source_path install_scope destination
-  source_path=${link#./migrations/"$HOSTNAME"/}
-  if ! install_parse_script_path "$source_path"; then
-    printf 'Invalid migration path: %s\n' "$link" >&2
-    return 1
-  fi
-  if [[ $install_scope != common && $install_scope != "$HOSTNAME" ]]; then
-    printf 'Invalid migration target: %s\n' "$link" >&2
-    return 1
-  fi
-  if [[ ! -L $link || ! -f $link ]]; then
-    printf 'Invalid or broken migration link: %s\n' "$link" >&2
-    return 1
-  fi
-  destination=$(readlink -- "$link")
-  if [[ $destination == /* ]] || [[ $(realpath -e -- "$link") != "$PWD/$source_path" ]]; then
-    printf 'Migration must be a relative link to %s: %s\n' "$source_path" "$link" >&2
-    return 1
-  fi
-}
-
 install_commit_migrations() {
   local repo=$1 path
   local -a tracked=()
@@ -114,6 +92,8 @@ install_run() {
     if [[ $mode == --pending ]]; then
       rm -- "$script"
       install_removed+=("$script")
+      # Git does not track the emptied scope and group directories.
+      rmdir --ignore-fail-on-non-empty -- "${script%/*}" "${script%/*/*}"
     fi
   done
 }
