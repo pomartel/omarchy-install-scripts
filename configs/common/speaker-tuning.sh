@@ -2,12 +2,13 @@
 # shellcheck disable=SC2164
 
 case "$HOSTNAME" in
-lenovo) speaker_tuning_model=$(</sys/class/dmi/id/product_family) ;;
-asus) speaker_tuning_model=$(</sys/class/dmi/id/product_name) ;;
+lenovo) speaker_tuning_model=$(</sys/class/dmi/id/product_family) speaker_tuning_expected='ThinkPad X1 Carbon Gen 13' ;;
+asus) speaker_tuning_model=$(</sys/class/dmi/id/product_name) speaker_tuning_expected='*UX5406SA*' ;;
 *) return 1 ;;
 esac
-if [[ ! ($HOSTNAME == lenovo && $speaker_tuning_model == 'ThinkPad X1 Carbon Gen 13') &&
-  ! ($HOSTNAME == asus && $speaker_tuning_model == *UX5406SA*) ]]; then
+# The expected model is a glob pattern.
+# shellcheck disable=SC2053
+if [[ $speaker_tuning_model != $speaker_tuning_expected ]]; then
   echo "Speaker tuning has no profile for this $HOSTNAME model: $speaker_tuning_model" >&2
   return 1
 fi

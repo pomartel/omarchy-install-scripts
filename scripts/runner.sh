@@ -95,7 +95,6 @@ install_run() {
       continue
     fi
     install_run_results[index]=completed
-    install_completed=$((install_completed + 1))
     if [[ $mode == --pending ]]; then
       rm -- "$script"
       install_removed+=("$script")
@@ -112,7 +111,6 @@ install_ran=()
 install_run_starts=()
 install_run_ends=()
 install_run_results=()
-install_completed=0
 install_mode=
 install_deferral=
 install_deferred=()
@@ -139,7 +137,9 @@ trap '
   if ((status != 0)); then
     printf "Installation failed: "
   fi
-  printf "%s scripts completed successfully in %ss.\n" "$install_completed" "$elapsed"
+  # Every finished script is either completed or deferred.
+  printf "%s scripts completed successfully in %ss.\n" \
+    "$((${#install_run_ends[@]} - ${#install_deferred[@]}))" "$elapsed"
   if ((${#install_deferred[@]} > 0)); then
     if [[ $install_mode == --pending ]]; then
       printf "Deferred migrations remain pending; rerun ./apply-migrations.sh once ready.\n"

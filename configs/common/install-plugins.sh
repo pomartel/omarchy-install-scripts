@@ -1,21 +1,15 @@
 plugins=$(omarchy-plugin-list --json) || return
 
-ensure_omarchy_plugin() {
-  local plugin_id="$1"
-  local repository="$2"
-  local plugin_url="https://github.com/$repository.git"
-
-  # YADM manages plugin activation and placement in each host's shell.json.
-  if ! jq -e --arg id "$plugin_id" 'any(.[]; .id == $id)' <<<"$plugins" >/dev/null; then
-    omarchy-plugin-add "$plugin_url" --yes || return
+# Each entry is PLUGIN_ID=GITHUB_REPOSITORY. YADM manages plugin activation and
+# placement in each host's shell.json.
+for plugin in \
+  pomartel.omacal=pomartel/omacal \
+  pomartel.omatasks=pomartel/omatasks \
+  qs-yadm=pomartel/qs-yadm \
+  tornikegomareli.spaces=tornikegomareli/omarchy-spaces \
+  crmne.hyprmoncfg=crmne/omarchy-hyprmoncfg \
+  keyboard-backlight=pomartel/keyboard-backlight; do
+  if ! jq -e --arg id "${plugin%%=*}" 'any(.[]; .id == $id)' <<<"$plugins" >/dev/null; then
+    omarchy-plugin-add "https://github.com/${plugin#*=}.git" --yes || return
   fi
-}
-
-ensure_omarchy_plugin "pomartel.omacal" "pomartel/omacal"
-ensure_omarchy_plugin "pomartel.omatasks" "pomartel/omatasks"
-ensure_omarchy_plugin "qs-yadm" "pomartel/qs-yadm"
-ensure_omarchy_plugin "tornikegomareli.spaces" "tornikegomareli/omarchy-spaces"
-ensure_omarchy_plugin "crmne.hyprmoncfg" "crmne/omarchy-hyprmoncfg"
-ensure_omarchy_plugin "keyboard-backlight" "pomartel/keyboard-backlight"
-
-unset -f ensure_omarchy_plugin
+done
