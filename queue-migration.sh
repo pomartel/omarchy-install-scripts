@@ -53,6 +53,7 @@ done
 for laptop in "${targets[@]}"; do
   link="migrations/$laptop/$relative"
   [[ ! -L $link ]] || continue
+  destination=$(realpath -m --relative-to="$(dirname -- "$link")" -- "$script")
   mkdir -p -- "$(dirname -- "$link")"
   ln -s -- "$destination" "$link"
   printf 'Queued %s for %s.\n' "$relative" "$laptop"

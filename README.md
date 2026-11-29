@@ -100,6 +100,8 @@ the text to the clipboard and shows a notification for manual paste.
 
 ## Validation
 
+`update.sh` and `bootstrap.sh` set `core.hooksPath` so `.githooks/pre-commit`
+runs the checks before each commit; the migration runner's own commits skip it.
 Run `./scripts/check.sh` to check Bash syntax, ShellCheck, shfmt formatting, and
 staged/unstaged Git diffs. ShellCheck and shfmt must be installed. The command
 checks the root scripts, shared scripts, and package/configuration fragments,

@@ -35,9 +35,17 @@ install_commit_migrations() {
   ((${#tracked[@]} > 0)) || return 0
 
   # Commit only this run's removed links, leaving unrelated staged changes alone.
-  git -C "$repo" commit --only \
+  # --no-verify: removing links must not depend on the static-check tools.
+  git -C "$repo" commit --only --no-verify \
     -m "Record completed migrations on $HOSTNAME" -- "${tracked[@]}" || return
   git -C "$repo" push || return
+}
+
+# Print END - START, two EPOCHREALTIME values, in seconds with DIGITS decimals.
+# Integer microseconds avoid an awk per script and any locale decimal separator.
+install_seconds() {
+  local micros=$((${2/[.,]/} - ${1/[.,]/})) digits=$3
+  printf '%d.%0*d' $((micros / 1000000)) "$digits" $((micros % 1000000 / 10 ** (6 - digits)))
 }
 
 install_report_scripts() {
@@ -46,8 +54,7 @@ install_report_scripts() {
 
   printf '\nScripts run:\n'
   for index in "${!install_ran[@]}"; do
-    duration=$(awk -v start="${install_run_starts[$index]}" \
-      -v end="${install_run_ends[$index]:-$end}" 'BEGIN { printf "%.2f", end - start }')
+    duration=$(install_seconds "${install_run_starts[$index]}" "${install_run_ends[$index]:-$end}" 2)
     result=${install_run_results[$index]:-not completed}
     printf '  %ss  [%s] %s\n' "$duration" "$result" "${install_ran[$index]}"
   done
@@ -124,7 +131,7 @@ trap '
   if ((${#install_deferred[@]} > 0 && status == 0)); then
     status=1
   fi
-  elapsed=$(awk -v start="$install_start_time" -v end="$EPOCHREALTIME" "BEGIN { printf \"%.1f\", end - start }")
+  elapsed=$(install_seconds "$install_start_time" "$EPOCHREALTIME" 1)
   if ((status != 0)); then
     exec >&2
   fi

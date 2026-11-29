@@ -11,7 +11,8 @@ the existing layout. See [README.md](README.md) for usage and migration behavior
 - `apply-migrations.sh`: runs pending scripts from `migrations/$HOSTNAME/`.
 - `queue-migration.sh PATH TARGET`: schedules scripts using relative symlinks.
 - `update.sh`: pulls with `--ff-only`, then applies pending migrations.
-- `scripts/check.sh`: runs static validation without executing installers.
+- `scripts/check.sh`: runs static validation without executing installers;
+  `.githooks/pre-commit` runs it before each commit.
 - `scripts/paths.sh`: script path, scope, and link rules shared by queueing, applying, and checks.
 
 Keep user-facing commands at the root and shared execution logic in `scripts/runner.sh`.
