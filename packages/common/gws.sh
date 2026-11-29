@@ -1,3 +1,3 @@
-# Needed for the calendar plugin
-# Keep gws available when Omarchy upgrades Node.
-mise use -g npm:@googleworkspace/cli@0.22.5
+# Needed for the calendar plugin. YADM's ~/.config/mise/config.toml pins the
+# version; mise keeps gws available when Omarchy upgrades Node.
+mise install npm:@googleworkspace/cli
