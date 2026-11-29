@@ -65,6 +65,10 @@ execution or removal failure stops the run with a nonzero exit status; failed an
 unexecuted links remain for retry. Invalid or broken links are rejected and retained.
 Success is determined by exit status, not whether stderr is empty.
 
+A script containing a `# install: once` line, such as a removal or a handover,
+only migrates existing laptops. Bootstrap skips it, and the run that consumes its
+last queued link deletes the script and records the deletion with the links.
+
 Applying migrations automatically commits and pushes the tracked links removed
 during that run, including when a later migration fails. Unrelated staged changes
 are preserved. Empty queues perform no Git operations. A commit or push failure

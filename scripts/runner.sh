@@ -17,6 +17,23 @@ install_defer() {
   install_deferral=1
 }
 
+# A script marked `# install: once` only moves existing laptops to a new state:
+# bootstrap skips it, and the run that consumes its last queued link deletes it.
+install_is_once() {
+  grep -Fqx '# install: once' -- "$1"
+}
+
+install_retire_once() {
+  local source_path=$1 laptop
+  install_is_once "$source_path" || return 0
+  for laptop in lenovo asus; do
+    [[ ! -L ./migrations/$laptop/$source_path ]] || return 0
+  done
+  rm -- "$source_path"
+  install_removed+=("$source_path")
+  printf 'Removed one-time script %s; no laptop still queues it.\n' "$source_path"
+}
+
 install_validate_hostname() {
   if [[ $HOSTNAME != lenovo && $HOSTNAME != asus ]]; then
     printf "ERROR: Unsupported hostname '%s'. Expected lenovo or asus.\n" "$HOSTNAME" >&2
@@ -81,6 +98,9 @@ install_run() {
   )
 
   for script in "${install_scripts[@]}"; do
+    if [[ $mode == --all ]] && install_is_once "$script"; then
+      continue
+    fi
     index=${#install_ran[@]}
     install_ran+=("${script#"$root/"}")
     install_run_starts+=("$EPOCHREALTIME")
@@ -100,6 +120,7 @@ install_run() {
       install_removed+=("$script")
       # Git does not track the emptied scope and group directories.
       rmdir --ignore-fail-on-non-empty -- "${script%/*}" "${script%/*/*}"
+      install_retire_once "${script#"$root/"}"
     fi
   done
 }

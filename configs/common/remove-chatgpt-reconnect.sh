@@ -1,3 +1,4 @@
+# install: once
 # The ChatGPT Desktop reconnect workaround (openai/codex#17003) is no longer
 # needed. Remove the root-owned sleep hook its installer copied, since deleting
 # the installer alone leaves the hook running after every wake.

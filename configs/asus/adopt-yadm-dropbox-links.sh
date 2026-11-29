@@ -1,3 +1,4 @@
+# install: once
 # One-time handover: YADM now tracks ~/Documents, ~/Pictures, ~/Videos, ~/Cours
 # and ~/.config/user-dirs.dirs. Git refuses to pull them over untracked copies,
 # which blocks qs-yadm's automatic pull, so remove those copies and pull once.
