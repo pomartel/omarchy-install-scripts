@@ -4,6 +4,10 @@
 maison_source="$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")/maison-pdf-normalize"
 maison_filter=/usr/lib/cups/filter/maison-pdf-normalize
 maison_state=/var/lib/maison-pdf-fix
+if ! lpstat -p Maison >/dev/null 2>&1 || ! sudo test -f /etc/cups/ppd/Maison.ppd; then
+  install_defer 'Add the Maison printer in CUPS, then retry its PDF workaround.'
+  return
+fi
 maison_ppd=$(sudo cat /etc/cups/ppd/Maison.ppd)
 maison_routes='*cupsFilter2: "application/pdf image/urf 0 maison-pdf-normalize"
 *cupsFilter2: "application/vnd.cups-pdf image/urf 0 maison-pdf-normalize"'

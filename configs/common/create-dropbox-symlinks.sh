@@ -9,8 +9,8 @@ for folder in Documents Pictures Videos Cours; do
   fi
 
   if [[ ! -d "$source" ]]; then
-    printf 'Dropbox folder is not ready: %s. Wait for synchronization and retry.\n' "$source" >&2
-    return 1
+    install_defer "Dropbox folder is not ready: $source. Wait for synchronization and retry."
+    return
   fi
 
   if [[ -L "$target" && $(readlink -- "$target") == "$source" ]]; then

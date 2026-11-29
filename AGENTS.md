@@ -12,6 +12,7 @@ the existing layout. See [README.md](README.md) for usage and migration behavior
 - `queue-migration.sh PATH TARGET`: schedules scripts using relative symlinks.
 - `update.sh`: pulls with `--ff-only`, then applies pending migrations.
 - `scripts/check.sh`: runs static validation without executing installers.
+- `scripts/paths.sh`: script path and scope rules shared by queueing and applying.
 
 Keep user-facing commands at the root and shared execution logic in `scripts/runner.sh`.
 Run from the repository root and validate Bash's `HOSTNAME` as `lenovo` or
@@ -46,6 +47,10 @@ Fragments are sourced and inherit strict Bash mode, variables, functions, and tr
   and do not replace the runner's traps or disable `errexit` with conditional sourcing.
 - Return nonzero when required work is incomplete, including missing authentication
   or prerequisites. Zero means complete or already satisfied.
+- When only an external prerequisite outside Install is not ready yet (Dropbox
+  synchronization, a printer added in CUPS), call `install_defer "message"` then
+  `return`. Bootstrap continues and lists deferred scripts; pending migrations stop
+  and keep the link. Both exit nonzero.
 - Use direct Omarchy commands such as `omarchy-pkg-add` and `omarchy-plugin-add`;
   do not add package caches, wrappers, or use the `omarchy` dispatcher.
 - Except for bootstrap, keep scripts idempotent. Retain guards for data preservation,

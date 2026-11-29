@@ -29,6 +29,12 @@ Run from the repository root. Bootstrap and migration execution validate
 Execution order is common packages, laptop packages, common configs, then laptop
 configs, with lexical ordering within each group.
 
+A script whose external prerequisite is not ready yet, such as Dropbox
+synchronization or the Maison printer, is reported as deferred. Bootstrap
+continues with the remaining scripts, then exits nonzero and prints the
+`./queue-migration.sh` commands to retry them later. A deferred migration stops
+the run and keeps its link, like a failure.
+
 ## Migrations
 
 Queue an existing script with an explicit target:
@@ -48,9 +54,10 @@ Each queue entry is a relative symlink mirroring the source path, such as
 `migrations/asus/packages/common/flea.sh`. `common` creates an independent link
 for each laptop. Identical links are a no-op; conflicting entries are rejected.
 Links run the source script's current contents, not a saved version.
-The queue command checks arguments, repository containment, and conflicting entries;
-the apply command validates script paths, file types, and laptop scopes before running
-any migrations.
+Both the queue command and the apply command check script paths and laptop scopes
+using `scripts/paths.sh`; the queue command also checks repository containment and
+conflicting entries, and the apply command validates link types before running any
+migrations.
 
 Commit and push queued links, then pull and run `./apply-migrations.sh` on the
 target laptop. Each successful script is counted and its link removed. The first

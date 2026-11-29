@@ -22,6 +22,19 @@ if [[ $script != "$repo/"* ]]; then
   exit 1
 fi
 
+# Apply the same path and scope rules as apply-migrations.sh, so an invalid link
+# is rejected here rather than blocking the target laptop's whole queue.
+# shellcheck source=scripts/paths.sh
+source "$repo/scripts/paths.sh"
+if [[ ! -f $script ]] || ! install_parse_script_path "$relative"; then
+  printf 'Expected a .sh file directly inside packages/ or configs/{common,lenovo,asus}/: %s\n' "$1" >&2
+  exit 1
+fi
+if [[ $install_scope != common && $install_scope != "$target" ]]; then
+  printf '%s is specific to %s and cannot target %s.\n' "$relative" "$install_scope" "$target" >&2
+  exit 1
+fi
+
 targets=("$target")
 [[ $target != common ]] || targets=(lenovo asus)
 

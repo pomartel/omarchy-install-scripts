@@ -7,11 +7,10 @@ droidcam_options='options v4l2loopback devices=1 video_nr=10 card_label="DroidCa
 printf '%s\n' "$droidcam_module" | sudo tee /etc/modules-load.d/droidcam.conf >/dev/null
 printf '%s\n' "$droidcam_options" | sudo tee /etc/modprobe.d/droidcam.conf >/dev/null
 
+if ! modinfo -k "$(uname -r)" v4l2loopback >/dev/null; then
+  echo "ERROR: v4l2loopback was not built for kernel $(uname -r)." >&2
+  return 1
+fi
 sudo modprobe v4l2loopback
 
 sudo systemctl start usbmuxd.service
-
-if ! modinfo -k "$(uname -r)" v4l2loopback >/dev/null; then
-  echo "ERROR: v4l2loopback was not built for kernel $(uname -r)." >&2
-  exit 1
-fi
