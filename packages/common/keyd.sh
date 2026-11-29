@@ -1,8 +1,16 @@
 # keyd keyboard remapper
 omarchy-pkg-add keyd
 
-echo "Setting up symlink for keyd config..."
-sudo ln -sfn "$HOME/.config/keyd/default.conf" "/etc/keyd/default.conf"
+# keyd runs as root and its command() action executes as root, so it reads a
+# root-owned copy of the YADM file rather than a symlink to user-writable data.
+# Rerun this script after changing ~/.config/keyd/default.conf.
+echo "Installing keyd config..."
+keyd_conf=/etc/keyd/default.conf
+if [[ -L $keyd_conf ]]; then
+  # Remove the old symlink so install cannot write through it into $HOME.
+  sudo rm -- "$keyd_conf"
+fi
+sudo install -D -m 0644 -o root -g root "$HOME/.config/keyd/default.conf" "$keyd_conf"
 
 # Allow the leader indicator to write LED events to keyd's virtual keyboard.
 echo "Installing keyd leader LED permissions..."
