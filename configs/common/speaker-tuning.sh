@@ -1,12 +1,16 @@
-#!/bin/bash
 # Sourced by the runner, which enables errexit.
 # shellcheck disable=SC2164
 
 case "$HOSTNAME" in
-lenovo) [[ $(</sys/class/dmi/id/product_family) == 'ThinkPad X1 Carbon Gen 13' ]] ;;
-asus) [[ $(</sys/class/dmi/id/product_name) == *UX5406SA* ]] ;;
+lenovo) speaker_tuning_model=$(</sys/class/dmi/id/product_family) ;;
+asus) speaker_tuning_model=$(</sys/class/dmi/id/product_name) ;;
 *) return 1 ;;
 esac
+if [[ ! ($HOSTNAME == lenovo && $speaker_tuning_model == 'ThinkPad X1 Carbon Gen 13') &&
+  ! ($HOSTNAME == asus && $speaker_tuning_model == *UX5406SA*) ]]; then
+  echo "Speaker tuning has no profile for this $HOSTNAME model: $speaker_tuning_model" >&2
+  return 1
+fi
 
 source_dir="${XDG_DATA_HOME:-$HOME/.local/share}/speaker-tuning/source"
 output_dir="${XDG_CONFIG_HOME:-$HOME/.config}/pipewire/pipewire.conf.d"
@@ -32,7 +36,11 @@ if [[ ! -d $source_dir ]]; then
 fi
 speaker_tuning_cwd=$PWD
 cd "$source_dir"
-[[ $(git rev-parse HEAD) == 9bc7eceea6ae6af4c05e4cea1ea8722ad9240e41 ]]
+if [[ $(git rev-parse HEAD) != 9bc7eceea6ae6af4c05e4cea1ea8722ad9240e41 ]]; then
+  echo "Speaker tuning source is not at the reviewed commit; inspect $source_dir first." >&2
+  cd "$speaker_tuning_cwd"
+  return 1
+fi
 
 tuning_args=()
 if [[ $HOSTNAME == lenovo ]]; then
