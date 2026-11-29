@@ -29,8 +29,8 @@ Run from the repository root. Bootstrap and migration execution validate
 Execution order is common packages, laptop packages, common configs, then laptop
 configs, with lexical ordering within each group.
 
-A script whose external prerequisite is not ready yet, such as Dropbox
-synchronization or the Maison printer, is reported as deferred. Bootstrap
+A script whose external prerequisite is not ready yet, such as the Maison
+printer, is reported as deferred. Bootstrap
 continues with the remaining scripts, then exits nonzero and prints the
 `./queue-migration.sh` commands to retry them later. A deferred migration stops
 the run and keeps its link, like a failure.

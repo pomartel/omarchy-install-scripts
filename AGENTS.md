@@ -48,8 +48,8 @@ Fragments are sourced and inherit strict Bash mode, variables, functions, and tr
   and do not replace the runner's traps or disable `errexit` with conditional sourcing.
 - Return nonzero when required work is incomplete, including missing authentication
   or prerequisites. Zero means complete or already satisfied.
-- When only an external prerequisite outside Install is not ready yet (Dropbox
-  synchronization, a printer added in CUPS), call `install_defer "message"` then
+- When only an external prerequisite outside Install is not ready yet (such as
+  a printer added in CUPS), call `install_defer "message"` then
   `return`. Bootstrap continues and lists deferred scripts; pending migrations stop
   and keep the link. Both exit nonzero.
 - Use direct Omarchy commands such as `omarchy-pkg-add` and `omarchy-plugin-add`;
