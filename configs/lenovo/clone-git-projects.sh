@@ -1,25 +1,14 @@
-clone_if_missing() {
-  local repo="$1"
-  local dir="${2:-}"
-
-  if [[ -z $dir ]]; then
-    dir="${repo##*/}"
-    dir="${dir%.git}"
-  fi
-
-  local path="$HOME/Projects/$dir"
-
+# Each entry is DIRECTORY=REPOSITORY, with DIRECTORY relative to ~/Projects.
+for project in \
+  poll/poll-app=git@github.com:pomartel/poll-app.git \
+  poll/poll-app.com=git@github.com:pomartel/fbpoll.co.git \
+  poll/coderubik.com=git@github.com:pomartel/coderubik.com.git \
+  poll/url-to-pdf-api=https://github.com/pomartel/url-to-pdf-api.git \
+  sudomarchy=git@github.com:pomartel/sudomarchy.git \
+  markdown-to-html=git@git.dti.crosemont.quebec:pmartel/markdown-to-html.git; do
+  path="$HOME/Projects/${project%%=*}"
   if [[ ! -d $path ]]; then
     mkdir -p "$(dirname "$path")"
-    git clone "$repo" "$path"
+    git clone "${project#*=}" "$path"
   fi
-}
-
-clone_if_missing "git@github.com:pomartel/poll-app.git" "poll/poll-app"
-clone_if_missing "git@github.com:pomartel/fbpoll.co.git" "poll/poll-app.com"
-clone_if_missing "git@github.com:pomartel/coderubik.com.git" "poll/coderubik.com"
-clone_if_missing "https://github.com/pomartel/url-to-pdf-api.git" "poll/url-to-pdf-api"
-clone_if_missing "git@github.com:pomartel/sudomarchy.git"
-clone_if_missing "git@git.dti.crosemont.quebec:pmartel/markdown-to-html.git" "markdown-to-html"
-
-unset -f clone_if_missing
+done
