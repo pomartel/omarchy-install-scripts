@@ -5,7 +5,7 @@ plugins=$(omarchy-plugin-list --json) || return
 for plugin in \
   pomartel.omacal=pomartel/omacal \
   pomartel.omatasks=pomartel/omatasks \
-  qs-yadm=pomartel/qs-yadm \
+  pomartel.yadm=pomartel/omarchy-yadm \
   tornikegomareli.spaces=tornikegomareli/omarchy-spaces \
   crmne.hyprmoncfg=crmne/omarchy-hyprmoncfg \
   keyboard-backlight=pomartel/keyboard-backlight; do
