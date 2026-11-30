@@ -1,0 +1,1 @@
+../../../../configs/common/yadm-commit-host.sh
