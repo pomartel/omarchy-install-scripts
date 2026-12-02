@@ -1,1 +1,0 @@
-../../../../configs/common/set-papercraft.sh
