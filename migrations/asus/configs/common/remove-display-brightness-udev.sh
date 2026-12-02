@@ -1,0 +1,1 @@
+../../../../configs/common/remove-display-brightness-udev.sh
