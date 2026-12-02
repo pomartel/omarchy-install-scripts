@@ -1,1 +1,0 @@
-../../../../configs/common/remove-unused-apps.sh

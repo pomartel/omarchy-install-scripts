@@ -1,1 +1,0 @@
-../../../../configs/asus/replace-qs-yadm.sh
