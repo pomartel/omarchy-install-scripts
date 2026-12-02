@@ -1,1 +1,0 @@
-../../../../configs/common/enable-battery-limit.sh
