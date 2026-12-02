@@ -1,0 +1,1 @@
+../../../../configs/common/set-icons-set.sh
