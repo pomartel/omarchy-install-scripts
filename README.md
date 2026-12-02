@@ -18,8 +18,9 @@ Run from the repository root; `$HOSTNAME` must be `lenovo` or `asus`.
 
 - `./update.sh`: `git pull --ff-only`, then apply pending migrations.
 - `./apply-migrations.sh`: run this laptop's pending migrations.
-- `./bootstrap.sh`: fresh install, with a destructive YADM reset, then every
-  applicable script. Queues stay unchanged.
+- `./bootstrap.sh`: fresh install, with a destructive YADM reset and
+  `yadm bootstrap` (YADM's own Git settings, in `~/.config/yadm/bootstrap`), then
+  every applicable script. Queues stay unchanged.
 - `./queue-migration.sh PATH lenovo|asus|common`: queue a script (`common` means
   both laptops; laptop scripts may only target their own laptop).
 - `./scripts/check.sh`: syntax, ShellCheck, shfmt, diff and link checks, without

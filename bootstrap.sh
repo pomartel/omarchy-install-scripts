@@ -8,7 +8,7 @@ git config core.hooksPath .githooks
 # post_clone applies shared preferences, including TOML, immediately.
 omarchy-pkg-add yadm python-tomlkit
 
-yadm clone -f "git@github.com:pomartel/config-files.git"
+yadm clone --no-bootstrap -f "git@github.com:pomartel/config-files.git"
 
 echo "Force-resetting work-tree (discarding local conflicting files)..."
 yadm reset --hard
@@ -18,5 +18,8 @@ yadm alt
 
 echo "Decrypting secret files"
 yadm decrypt
+
+echo "Applying YADM repository settings"
+yadm bootstrap
 
 install_run --all
