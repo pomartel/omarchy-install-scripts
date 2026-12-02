@@ -18,4 +18,4 @@ for webapp in \
   fi
 done
 
-omarchy-pkg-drop google-chrome libreoffice-fresh spotify
+omarchy-pkg-drop google-chrome libreoffice-fresh
