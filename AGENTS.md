@@ -11,7 +11,8 @@ runner (`scripts/runner.sh`, `scripts/paths.sh`) consistent with it.
   that leave the installed state unchanged (refactoring, formatting, comments).
 - Queue prerequisites explicitly, in the same commit as the change.
 - Mark a script that only moves existing laptops to a new state (removal,
-  handover) with `# install: once`.
+  handover) with `# install: once`. Do not create one that would have no effect,
+  for example when that state is already applied on every target laptop.
 
 ## Bash conventions
 
