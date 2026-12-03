@@ -1,0 +1,1 @@
+../../../../packages/lenovo/remove-desktop-ai-apps.sh
