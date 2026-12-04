@@ -1,1 +1,0 @@
-../../../../configs/common/remove-keyboard-backlight-plugin.sh
