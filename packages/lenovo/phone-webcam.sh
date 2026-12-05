@@ -1,9 +1,29 @@
-# Téléphone Android comme webcam : scrcpy écrit dans une caméra v4l2loopback.
+# iPhone comme webcam : client DroidCam (USB par usbmuxd) vers une caméra v4l2loopback.
 # linux-omarchy-v4l2loopback est précompilé et signé avec le noyau, donc il se
 # charge sous Secure Boot (lockdown=integrity), contrairement à v4l2loopback-dkms.
-omarchy-pkg-add linux-omarchy-v4l2loopback v4l2loopback-utils scrcpy android-tools
+# Il fournit V4L2LOOPBACK-MODULE, la dépendance du paquet droidcam.
+omarchy-pkg-add linux-omarchy-v4l2loopback v4l2loopback-utils usbmuxd
+omarchy-pkg-aur-add droidcam
 
 echo v4l2loopback | sudo tee /etc/modules-load.d/phone-webcam.conf >/dev/null
 echo 'options v4l2loopback devices=1 video_nr=10 card_label="Telephone" exclusive_caps=1' |
   sudo tee /etc/modprobe.d/phone-webcam.conf >/dev/null
+
+# droidcam charge aussi v4l2loopback-dc (module DKMS absent) : retirer cette ligne,
+# y compris après chaque mise à jour du paquet.
+sudo mkdir -p /etc/pacman.d/hooks
+sudo tee /etc/pacman.d/hooks/droidcam-modules-load.hook >/dev/null <<'HOOK'
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = etc/modules-load.d/droidcam.conf
+
+[Action]
+Description = DroidCam : retirer v4l2loopback-dc de modules-load.d
+When = PostTransaction
+Exec = /usr/bin/sed -i '/^v4l2loopback-dc$/d' /etc/modules-load.d/droidcam.conf
+HOOK
+sudo sed -i '/^v4l2loopback-dc$/d' /etc/modules-load.d/droidcam.conf
+
 sudo modprobe v4l2loopback
