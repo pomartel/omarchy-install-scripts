@@ -6,7 +6,7 @@ for plugin in \
   pomartel.omacal=pomartel/omacal \
   pomartel.omatasks=pomartel/omatasks \
   pomartel.yadm=pomartel/omarchy-yadm \
-  tornikegomareli.spaces=tornikegomareli/omarchy-spaces \
+  tornikegomareli.spaces=pomartel/omarchy-spaces \
   crmne.hyprmoncfg=crmne/omarchy-hyprmoncfg; do
   if ! jq -e --arg id "${plugin%%=*}" 'any(.[]; .id == $id)' <<<"$plugins" >/dev/null; then
     omarchy-plugin-add "https://github.com/${plugin#*=}.git" --yes || return
