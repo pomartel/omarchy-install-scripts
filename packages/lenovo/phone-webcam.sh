@@ -26,4 +26,10 @@ Exec = /usr/bin/sed -i '/^v4l2loopback-dc$/d' /etc/modules-load.d/droidcam.conf
 HOOK
 sudo sed -i '/^v4l2loopback-dc$/d' /etc/modules-load.d/droidcam.conf
 
+# Après une mise à jour du noyau sans redémarrage, le module n'existe que pour le
+# nouveau noyau; modules-load.d le chargera au prochain démarrage.
+if ! modinfo v4l2loopback >/dev/null 2>&1; then
+  install_defer 'Redémarrer sur le noyau à jour pour charger v4l2loopback.'
+  return
+fi
 sudo modprobe v4l2loopback
