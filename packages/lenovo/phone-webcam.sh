@@ -29,7 +29,17 @@ sudo sed -i '/^v4l2loopback-dc$/d' /etc/modules-load.d/droidcam.conf
 # Après une mise à jour du noyau sans redémarrage, le module n'existe que pour le
 # nouveau noyau; modules-load.d le chargera au prochain démarrage.
 if ! modinfo v4l2loopback >/dev/null 2>&1; then
-  install_defer 'Redémarrer sur le noyau à jour pour charger v4l2loopback.'
-  return
+  for webcam_kernel in /usr/lib/modules/*/vmlinuz; do
+    webcam_kernel=${webcam_kernel%/vmlinuz}
+    webcam_kernel=${webcam_kernel##*/}
+    if [[ $webcam_kernel != "$(uname -r)" ]] && modinfo -k "$webcam_kernel" v4l2loopback >/dev/null 2>&1; then
+      install_defer "Redémarrer sur le noyau $webcam_kernel pour charger v4l2loopback."
+      unset webcam_kernel
+      return
+    fi
+  done
+  unset webcam_kernel
+  echo "Module v4l2loopback introuvable pour les noyaux installés. Vérifier linux-omarchy-v4l2loopback." >&2
+  return 1
 fi
 sudo modprobe v4l2loopback
