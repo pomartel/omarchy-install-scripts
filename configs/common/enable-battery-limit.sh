@@ -16,6 +16,13 @@ fi
 
 # Cap charging at 80% through UPower, which keeps the setting across reboots,
 # unless it is already on or a one-time full charge runs.
-if [[ $(omarchy-battery-limit status) == off ]]; then
-  omarchy-battery-limit on
-fi
+battery_status=$(omarchy-battery-limit status)
+case $battery_status in
+off) omarchy-battery-limit on ;;
+on | once) ;;
+*)
+  printf 'Cannot confirm battery charge limit (status: %s).\n' "$battery_status" >&2
+  return 1
+  ;;
+esac
+unset battery_status

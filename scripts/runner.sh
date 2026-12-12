@@ -34,6 +34,24 @@ install_retire_once() {
   printf 'Removed one-time script %s; no laptop still queues it.\n' "$source_path"
 }
 
+# Git can clone into an empty directory and refuses nonempty destinations.
+# Accept an existing checkout only when it belongs to the requested project.
+install_clone() {
+  local url=$1 path=$2
+  if [[ -e $path/.git ]]; then
+    if [[ $(git -C "$path" remote get-url origin) != "$url" ]]; then
+      printf 'Unexpected Git origin in %s. Check the checkout before retrying.\n' "$path" >&2
+      return 1
+    fi
+    git -C "$path" rev-parse --verify HEAD >/dev/null
+  elif [[ -L $path ]]; then
+    printf 'Refusing to clone through symlink: %s\n' "$path" >&2
+    return 1
+  else
+    git clone "$url" "$path"
+  fi
+}
+
 install_validate_hostname() {
   if [[ $HOSTNAME != lenovo && $HOSTNAME != asus ]]; then
     printf "ERROR: Unsupported hostname '%s'. Expected lenovo or asus.\n" "$HOSTNAME" >&2

@@ -21,7 +21,8 @@ if sudo test -e "$maison_filter" || sudo test -e "$maison_state"; then
   echo 'Existing Maison workaround differs; review it before reinstalling.' >&2
   return 1
 fi
-if [[ -n $(lpstat -W not-completed -o Maison) ]]; then
+maison_jobs=$(lpstat -W not-completed -o Maison)
+if [[ -n $maison_jobs ]]; then
   echo 'Maison has pending jobs; wait before changing its filter.' >&2
   return 1
 fi

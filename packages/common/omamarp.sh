@@ -1,6 +1,6 @@
 # Install the latest OmaMarp default-branch commit on both laptops.
-# Keep this runtime dependency explicit: OmaMarp is installed outside pacman.
-omarchy-pkg-add hunspell
+# Keep build and runtime dependencies explicit: OmaMarp is installed outside pacman.
+omarchy-pkg-add hunspell qt6-webengine
 
 omamarp_source="${XDG_CACHE_HOME:-$HOME/.cache}/omamarp/source"
 

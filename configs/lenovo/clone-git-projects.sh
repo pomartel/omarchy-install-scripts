@@ -6,9 +6,5 @@ for project in \
   poll/url-to-pdf-api=https://github.com/pomartel/url-to-pdf-api.git \
   sudomarchy=git@github.com:pomartel/sudomarchy.git \
   markdown-to-html=git@git.dti.crosemont.quebec:pmartel/markdown-to-html.git; do
-  path="$HOME/Projects/${project%%=*}"
-  if [[ ! -d $path ]]; then
-    mkdir -p "$(dirname "$path")"
-    git clone "${project#*=}" "$path"
-  fi
+  install_clone "${project#*=}" "$HOME/Projects/${project%%=*}"
 done

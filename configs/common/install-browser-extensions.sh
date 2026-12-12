@@ -1,8 +1,9 @@
 for extension in browser-tab-focus icloud-reminders-keyboard-shortcuts; do
   path="$HOME/.local/share/$extension"
-  if [[ ! -e "$path" && ! -L "$path" ]]; then
-    mkdir -p "$HOME/.local/share"
-    git clone "git@github.com:pomartel/$extension.git" "$path"
+  newly_cloned=false
+  [[ -e $path/.git ]] || newly_cloned=true
+  install_clone "git@github.com:pomartel/$extension.git" "$path"
+  if [[ $newly_cloned == true ]]; then
     printf '\nPour activer %s dans Brave :\n' "$extension"
     if [[ "$extension" == browser-tab-focus ]]; then
       path="$path/extension"

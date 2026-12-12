@@ -21,6 +21,10 @@ Run from the repository root; `$HOSTNAME` must be `lenovo` or `asus`.
 - `./bootstrap.sh`: fresh install, with a destructive YADM reset and
   `yadm bootstrap` (YADM's own Git settings, in `~/.config/yadm/bootstrap`), then
   every applicable script. Queues stay unchanged.
+- `./bootstrap.sh --resume`: use after YADM restoration and its bootstrap have
+  completed. Checks for a YADM commit, skips all restoration steps (including
+  reset and decryption), and reruns all applicable package and config scripts
+  from the beginning. It does not track progress or change the queues.
 - `./queue-migration.sh PATH lenovo|asus|common`: queue a script (`common` means
   both laptops; laptop scripts may only target their own laptop).
 - `./scripts/check.sh`: syntax, ShellCheck, shfmt, diff and link checks, without
