@@ -1,0 +1,11 @@
+[Unit]
+Description=Local HTTPS requests from the Poll development commands
+
+[Socket]
+ListenStream=/run/poll-dev.sock
+SocketUser=po
+SocketMode=0600
+Accept=yes
+
+[Install]
+WantedBy=sockets.target

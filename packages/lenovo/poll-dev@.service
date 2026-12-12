@@ -1,0 +1,10 @@
+[Unit]
+Description=Keep Nginx running for one Poll development command
+Requires=nginx.service
+After=nginx.service
+
+[Service]
+DynamicUser=yes
+StandardInput=socket
+StandardOutput=socket
+ExecStart=/bin/sh -c 'echo ready && exec /usr/bin/cat >/dev/null'
