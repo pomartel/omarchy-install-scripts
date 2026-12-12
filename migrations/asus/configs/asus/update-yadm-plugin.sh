@@ -1,0 +1,1 @@
+../../../../configs/asus/update-yadm-plugin.sh
