@@ -6,9 +6,13 @@ runner (`scripts/runner.sh`, `scripts/paths.sh`) consistent with it.
 
 ## Migrations
 
-- Queue every added or changed package/config script (`common` for shared
-  scripts, else its laptop), unless the user asks otherwise. Do not queue changes
-  that leave the installed state unchanged (refactoring, formatting, comments).
+- Before queuing a new or changed package/config script, check what each
+  target laptop still needs. Unless the user asks otherwise, queue it only
+  on laptops that need the change. Use `common` when both need it.
+- Skip migrations for changes that only affect future installations. For
+  example, if all repositories added to `clone-git-projects.sh` are already
+  cloned at the expected paths with the correct origins, update the script
+  without queuing it. Refactoring, formatting and comments also need no migration.
 - Queue prerequisites explicitly, in the same commit as the change.
 - Mark a script that only moves existing laptops to a new state (removal,
   handover) with `# install: once`. Do not create one that would have no effect,
