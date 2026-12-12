@@ -1,1 +1,0 @@
-../../../../packages/common/yadm-plugin.sh
