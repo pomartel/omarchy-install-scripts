@@ -1,1 +1,0 @@
-../../../../packages/common/_claude-code.sh
