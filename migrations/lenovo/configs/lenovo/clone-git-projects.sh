@@ -1,0 +1,1 @@
+../../../../configs/lenovo/clone-git-projects.sh
