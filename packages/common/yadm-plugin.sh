@@ -1,2 +1,2 @@
-# Native file events and syntax checks for merged Lua and Quickshell files.
-omarchy-pkg-add python-watchdog lua qt6-declarative
+# Syntax checks for merged Lua and Quickshell files. File events use Linux inotify.
+omarchy-pkg-add lua qt6-declarative
