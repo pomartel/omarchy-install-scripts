@@ -19,3 +19,7 @@ for webapp in \
 done
 
 omarchy-pkg-drop google-chrome libreoffice-fresh
+
+if omarchy-pkg-present superwhisper-bin; then
+  omarchy-remove-dictation-superwhisper
+fi
