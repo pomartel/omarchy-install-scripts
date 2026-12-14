@@ -18,7 +18,8 @@ for webapp in \
   fi
 done
 
-omarchy-pkg-drop google-chrome libreoffice-fresh
+omarchy-pkg-drop google-chrome herdr libreoffice-fresh
+rm -f -- "$HOME/.local/share/applications/Herdr.desktop"
 
 if omarchy-pkg-present superwhisper-bin; then
   omarchy-remove-dictation-superwhisper
