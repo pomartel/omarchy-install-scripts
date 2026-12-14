@@ -108,11 +108,12 @@ install_run() {
     ;;
   esac
 
+  # Locale-aware sorting can ignore leading underscores. Expand prerequisites first.
   local -a install_scripts=(
-    "$root/packages/common/"*.sh
-    "$root/packages/$HOSTNAME/"*.sh
-    "$root/configs/common/"*.sh
-    "$root/configs/$HOSTNAME/"*.sh
+    "$root/packages/common/"{_,[!_]}*.sh
+    "$root/packages/$HOSTNAME/"{_,[!_]}*.sh
+    "$root/configs/common/"{_,[!_]}*.sh
+    "$root/configs/$HOSTNAME/"{_,[!_]}*.sh
   )
 
   for script in "${install_scripts[@]}"; do
