@@ -1,1 +1,0 @@
-../../../../configs/common/register-obsidian-vaults.sh
