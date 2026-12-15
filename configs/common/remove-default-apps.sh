@@ -19,8 +19,10 @@ for webapp in \
 done
 
 omarchy-pkg-drop fcitx5-chewing fcitx5-chinese-addons fcitx5-hangul fcitx5-mozc fcitx5-table-extra
-omarchy-pkg-drop google-chrome herdr libreoffice-fresh
+omarchy-pkg-drop google-chrome herdr libreoffice-fresh playwright-cli
 rm -f -- "$HOME/.local/share/applications/Herdr.desktop"
+# Older Omarchy releases left a wrapper that would download Playwright again.
+rm -f -- "$HOME/.local/bin/playwright-cli"
 
 if omarchy-pkg-present superwhisper-bin; then
   omarchy-remove-dictation-superwhisper
