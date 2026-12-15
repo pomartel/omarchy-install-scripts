@@ -1,3 +1,2 @@
-# Underscore (_) to run before hypruse.sh, which registers its MCP server with
-# Claude Code. Omarchy's base install only ships Pi among the agent CLIs.
+# Omarchy ships Pi by default. Install Claude Code separately.
 omarchy-install-ai-cli claude
