@@ -4,6 +4,7 @@ plugins=$(omarchy-plugin-list --json) || return
 # placement in each host's shell.json.
 for plugin in \
   pomartel.dot-companion=pomartel/dot-companion \
+  pomartel.iphone-webcam=pomartel/omarchy-iphone-webcam \
   pomartel.omacal=pomartel/omacal \
   pomartel.omatasks=pomartel/omatasks \
   pomartel.yadm=pomartel/omarchy-yadm \
