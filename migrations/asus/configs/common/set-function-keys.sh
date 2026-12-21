@@ -1,1 +1,0 @@
-../../../../configs/common/set-function-keys.sh
