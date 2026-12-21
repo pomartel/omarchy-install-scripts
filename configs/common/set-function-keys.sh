@@ -1,1 +1,1 @@
-omarchy-device-keyboard-toprow fnkeys
+omarchy-device-keyboard-toprow mediakeys
