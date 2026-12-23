@@ -50,5 +50,5 @@ bootstrap and deleted by the run that consumes its last queued link.
 
 - Brave runs through wl-relabel (`packages/common/wl-relabel.sh`); YADM owns the
   launcher, desktop entry, rules, and Hyprland popup rule. Restart Brave after install.
-- Hex (`packages/common/hex.sh`) dictates in French with F9 or the mouse button;
+- Hex (`packages/common/hex.sh`) dictates in French with Copilot or the mouse button;
   YADM owns its settings and the dictation wrapper.
