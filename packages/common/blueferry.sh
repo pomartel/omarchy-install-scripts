@@ -10,6 +10,32 @@ if [[ ! -f ${XDG_CONFIG_HOME:-$HOME/.config}/blueferry/local.env ]]; then
   return
 fi
 
+# Le délai OTP est une préférence locale hors du JSON partagé par YADM.
+# Utiliser le verrou et l'écriture atomique de BlueFerry sans toucher au jumelage.
+blueferry_otp_changed=$(
+  python - <<'PYTHON'
+from blueferry.config import LOCAL_ENV_PATH, MAX_CONFIG_FILE_BYTES, read_local_env
+from blueferry.private_files import atomic_write_private_text, private_file_lock, read_private_text
+
+key = "BLUEFERRY_OTP_CLEAR_SECONDS"
+with private_file_lock(LOCAL_ENV_PATH):
+    if read_local_env().get(key) == "60":
+        print("no")
+    else:
+        content = read_private_text(LOCAL_ENV_PATH, maximum_bytes=MAX_CONFIG_FILE_BYTES)
+        lines = [line for line in content.splitlines() if line.split("=", 1)[0].strip() != key]
+        lines.append(f"{key}=60")
+        atomic_write_private_text(LOCAL_ENV_PATH, "\n".join(lines) + "\n",
+                                  maximum_bytes=MAX_CONFIG_FILE_BYTES)
+        print("yes")
+PYTHON
+)
+if [[ $blueferry_otp_changed == yes ]]; then
+  systemctl --user try-restart blueferry.service
+fi
+unset blueferry_otp_changed
+blueferry otp status
+
 if ! blueferry_audio_status=$(blueferry audio); then
   printf '%s\n' "$blueferry_audio_status"
   if [[ $blueferry_audio_status == *'Remembered audio choice: phone.'* ]]; then
