@@ -23,8 +23,8 @@ if sudo test -e "$maison_filter" || sudo test -e "$maison_state"; then
 fi
 maison_jobs=$(lpstat -W not-completed -o Maison)
 if [[ -n $maison_jobs ]]; then
-  echo 'Maison has pending jobs; wait before changing its filter.' >&2
-  return 1
+  install_defer 'Wait for the pending Maison print jobs to finish, then retry its PDF workaround.'
+  return
 fi
 for maison_dependency in /usr/bin/qpdf /usr/bin/python3 /usr/lib/cups/filter/pdftopdf /usr/lib/cups/filter/gstoraster; do
   if [[ ! -x $maison_dependency ]]; then

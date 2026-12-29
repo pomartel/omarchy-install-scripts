@@ -13,6 +13,11 @@ for plugin in \
   crmne.hyprmoncfg=crmne/omarchy-hyprmoncfg \
   io.weirdware.blueferry=erikwb/omarchy-blueferry; do
   if ! jq -e --arg id "${plugin%%=*}" 'any(.[]; .id == $id)' <<<"$plugins" >/dev/null; then
+    # This repository is private: Git needs the gh login, which YADM does not restore.
+    if [[ $plugin == pomartel.yadm=* ]] && ! gh auth token --hostname github.com >/dev/null 2>&1; then
+      install_defer 'Run gh auth login, then retry installing the pomartel.yadm plugin.'
+      continue
+    fi
     omarchy-plugin-add "https://github.com/${plugin#*=}.git" --yes || return
   fi
 done
