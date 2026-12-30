@@ -1,1 +1,0 @@
-../../../../configs/common/configure-home-dns.sh
