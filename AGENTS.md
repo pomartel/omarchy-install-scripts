@@ -22,6 +22,8 @@ runner (`scripts/runner.sh`, `scripts/paths.sh`) consistent with it.
 
 Fragments are sourced and inherit strict mode, variables, functions, and traps.
 
+- Keep scripts as short and straightforward as possible. Handle expected
+  cases; avoid defensive code for unlikely edge cases and unnecessary abstractions.
 - One concern per script; functions only for reused logic, unset after use.
 - Use `return` for early exits, restore the working directory, and never replace
   the runner's traps or disable `errexit` with conditional sourcing.
