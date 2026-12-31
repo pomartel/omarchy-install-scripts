@@ -1,1 +1,0 @@
-../../../../configs/common/remove-capture-overlay.sh
